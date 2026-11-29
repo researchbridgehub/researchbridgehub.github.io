@@ -23,7 +23,7 @@ window.SITE_CONFIG = {
   // Form delivery. Leave empty to use the email fallback.
   // To send inquiries straight to your inbox, create a free form on https://formspree.io
   // and paste its endpoint here, for example "https://formspree.io/f/abcdwxyz".
-  formEndpoint: "",
+  formEndpoint: "https://formspree.io/f/xkjradgk",
 
   // Paper search settings.
   openAlex: {
@@ -31,6 +31,10 @@ window.SITE_CONFIG = {
     // If you deploy on Netlify and add an OPENALEX_API_KEY, set this to "/api/openalex"
     // so the key stays on the server. See README.md.
     proxyUrl: "",
+    // Free key from https://openalex.org/settings/api. Used ONLY when the visitor's own network
+    // has run out of free searches (error 429), so normal searches never touch the key's budget.
+    apiKey: "",
+    // Better: a Cloudflare Worker that keeps the key hidden (tools/openalex-worker.js). Used only on 429.
     fallbackUrl: "https://rb-openalex.rsearchbridge.workers.dev",
     // Offer a saved example result list when OpenAlex can't be reached (useful in previews).
     showSampleOnError: true
@@ -99,6 +103,7 @@ window.SITE_CONFIG = {
     },
     {
       name: "Tehreem Tariq",
+      hidden: true,   // removed from the About page at the person's request (2026-11-30)
       initials: "TT",
       photo: "",
       role: "Research Scientist",

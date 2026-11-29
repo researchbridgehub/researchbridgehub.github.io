@@ -346,3 +346,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--t
 .prose ul { padding-left: 20px; }
 .help-panel textarea { width: 100%; }
 .person .tagline { font-style: italic; color: var(--muted); font-size: .92rem; margin-top: 2px; }
+
+/* "Need help? Email our team" box on Find Papers */
+.team-box { margin-top: 20px; padding: 16px 18px; }
+.team-box h2 { margin: 0 0 6px; font-size: 1.15rem; color: var(--navy); }
+.team-box .field { margin-bottom: 8px; }
+.team-box textarea { width: 100%; }

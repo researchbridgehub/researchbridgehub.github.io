@@ -225,12 +225,14 @@
     return 'https://api.openalex.org/works?' + p.toString();
   }
 
-  // When the visitor's network runs out of free OpenAlex searches (429), retry once through the site's Cloudflare Worker.
+  // Without a key, OpenAlex gives each network a small free daily budget. When that runs out (429),
+  // retry once through the site's key proxy (openAlex.fallbackUrl, a Cloudflare Worker) or key (openAlex.apiKey).
   function oaFetch(url, opts) {
     return fetch(url, opts).then(function (res) {
       if (res.status !== 429 || OA.proxyUrl || url.indexOf('https://api.openalex.org/works?') !== 0) return res;
       var qs = url.split('?')[1];
       if (OA.fallbackUrl) return fetch(OA.fallbackUrl + (OA.fallbackUrl.indexOf('?') >= 0 ? '&' : '?') + 'path=works&' + qs, opts);
+      if (OA.apiKey) return fetch(url + '&api_key=' + encodeURIComponent(OA.apiKey), opts);
       return res;
     });
   }
@@ -490,13 +492,45 @@
   function postForm(data, encoded) {
     if (C.formEndpoint) {
       var payload = {}; Object.keys(data).forEach(function (k) { if (k !== 'form-name') payload[k] = data[k]; });
-      payload._subject = 'ResearchBridge: ' + (data['form-name'] === 'paper-request' ? 'paper access request' : 'draft copy') + (data.title ? ' - ' + data.title : '');
+      var kind = { 'paper-request': 'paper access request', 'team-message': 'message from a visitor' }[data['form-name']] || 'draft copy';
+      payload._subject = 'ResearchBridge: ' + kind + (data.title ? ' - ' + data.title : '');
       if (data.email) payload._replyto = data.email;
       return fetch(C.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
     }
     return fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: encoded });
   }
-  /* ---------- "Request help accessing this paper" (Netlify Forms "paper-request") ---------- */
+  /* ---------- "Need help? Email our team" box on the Find Papers page ---------- */
+  (function () {
+    var form = $('#team-form'); if (!form) return;
+    var st = $('#tm-status'), btn = form.querySelector('button[type="submit"]');
+    var me = store.get(REQ_KEY, {}) || {};
+    if (me.name) $('#tm-name').value = me.name;
+    if (me.email) $('#tm-email').value = me.email;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('#tm-name').value.trim(), email = $('#tm-email').value.trim(), msg = $('#tm-msg').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { st.textContent = 'Please enter your email so we can reply.'; $('#tm-email').focus(); return; }
+      if (!msg) { st.textContent = 'Please write your message.'; $('#tm-msg').focus(); return; }
+      var mine = store.get(REQ_KEY, {}) || {}; mine.email = email; if (name) mine.name = name; store.set(REQ_KEY, mine);
+      var q = $('#ps-q') ? $('#ps-q').value.trim() : '';
+      var data = { 'form-name': 'team-message', name: name, email: email, message: msg, search: q };
+      var body = Object.keys(data).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(data[k]); }).join('&');
+      btn.disabled = true; st.textContent = 'Sending…';
+      postForm(data, body)
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          form.innerHTML = '<p class="help-done" role="status">Thank you, your message has been sent to the ResearchBridge team.</p><p class="small">We aim to reply to ' + esc(email) + ' within 24 hours.</p>';
+        })
+        .catch(function () {
+          btn.disabled = false;
+          var to = C.contactEmail || '';
+          var mail = 'mailto:' + to + '?subject=' + encodeURIComponent('Message from ResearchBridge') + '&body=' + encodeURIComponent(msg + '\n\nName: ' + name + '\nEmail: ' + email);
+          st.innerHTML = 'Online sending didn\'t work right now. <a href="' + esc(mail) + '">Email your message to ' + esc(to) + '</a> instead.';
+        });
+    });
+  })();
+
+  /* ---------- "Request help accessing this paper" ("paper-request") ---------- */
   var HELP_DONE = 'Your request has been received. Our team will look for an openly available copy or suggest another way to access the paper.';
   function helpEnabled() { return !(C.paperRequest && C.paperRequest.enabled === false); }
   function buildHelpPanel(panel, r, n) {
@@ -754,7 +788,7 @@
     if (abs) h += '<button class="btn btn-quiet btn-sm" type="button" data-abs aria-expanded="false" aria-controls="' + absId + '">Show abstract</button>';
     h += '<button class="btn btn-quiet btn-sm" type="button" data-cite="' + esc(r.id) + '" data-n="' + esc(n) + '" aria-expanded="false">Cite</button>';
     if (!r.pdf && !r.oaUrl) h += '<button class="btn btn-quiet btn-sm" type="button" data-req="' + esc(r.id) + '" data-n="' + esc(n) + '" aria-expanded="false">Email the author</button>';
-    if (helpEnabled()) h += '<button class="btn btn-quiet btn-sm" type="button" data-access="' + esc(r.id) + '" data-n="' + esc(n) + '" aria-expanded="false">Request help accessing this paper</button>';
+    if (helpEnabled()) h += '<button class="btn btn-secondary btn-sm" type="button" data-access="' + esc(r.id) + '" data-n="' + esc(n) + '" aria-expanded="false">Request help accessing this paper</button>';
     h += '</div>';
     h += '<div class="cite-panel" id="cite-' + esc(n) + '" hidden></div>';
     if (helpEnabled()) h += '<div class="help-panel" id="help-' + esc(n) + '" hidden></div>';
