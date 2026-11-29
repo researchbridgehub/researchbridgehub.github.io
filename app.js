@@ -636,13 +636,41 @@
      Matching is by the journal's ISSN or eISSN only; with no match, nothing is shown. */
   function sjrLookup(r) {
     var D = window.SJR_DATA;
-    if (!D || !D.journals) return null;
+    if (!D) { loadSJR(); return null; }
     var list = (r.issns && r.issns.length ? r.issns : [r.issn]).filter(Boolean);
     for (var i = 0; i < list.length; i++) {
-      var e = D.journals[String(list[i]).replace(/-/g, '').toUpperCase()];
-      if (e && e.c && e.c.length) return { year: D.year, title: e.t || '', cats: e.c };
+      var key = String(list[i]).replace(/-/g, '').toUpperCase();
+      if (D.i && D.i[key] != null) {          // compact form from tools/sjr_to_js.py
+        var flat = D.j[D.i[key]], cats = [];
+        for (var k = 0; k < flat.length; k += 2) cats.push([D.cats[flat[k]], 'Q' + flat[k + 1]]);
+        if (cats.length) return { year: D.year, cats: cats };
+      }
+      var e = D.journals && D.journals[key];   // older plain form
+      if (e && e.c && e.c.length) return { year: D.year, cats: e.c };
     }
     return null;
+  }
+  // The ranking file is large, so it loads only when search results are shown, then fills in the cards.
+  var sjrState = '';
+  function loadSJR() {
+    if (sjrState || window.SJR_DATA) return;
+    sjrState = 'loading';
+    var me = Array.prototype.filter.call(document.scripts, function (s) { return /(^|\/)app\.js(\?|$)/.test(s.getAttribute('src') || ''); })[0];
+    var src = me ? me.getAttribute('src').replace(/app\.js(\?.*)?$/, 'sjr-data.js') : 'js/sjr-data.js';
+    var s = document.createElement('script');
+    s.src = src; s.async = true;
+    s.onload = function () { sjrState = 'done'; refreshJournalLines(); };
+    s.onerror = function () { sjrState = 'missing'; };
+    document.head.appendChild(s);
+  }
+  function refreshJournalLines() {
+    if (!window.SJR_DATA) return;
+    $$('[data-card]').forEach(function (card) {
+      var r = currentWorks[card.getAttribute('data-card')], old = card.querySelector('.journal-line');
+      if (!r || !old) return;
+      var tmp = document.createElement('div'); tmp.innerHTML = journalLine(r);
+      if (tmp.firstElementChild) old.parentNode.replaceChild(tmp.firstElementChild, old);
+    });
   }
   function sjrBest(cats) {
     return cats.slice().sort(function (a, b) { return String(a[1]).localeCompare(String(b[1])); })[0];
