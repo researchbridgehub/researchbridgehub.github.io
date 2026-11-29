@@ -656,7 +656,7 @@
     if (sjrState || window.SJR_DATA) return;
     sjrState = 'loading';
     var me = Array.prototype.filter.call(document.scripts, function (s) { return /(^|\/)app\.js(\?|$)/.test(s.getAttribute('src') || ''); })[0];
-    var src = me ? me.getAttribute('src').replace(/app\.js(\?.*)?$/, 'sjr-data.js') : 'js/sjr-data.js';
+    var src = me ? me.getAttribute('src').replace(/app\.js/, 'sjr-data.js') : 'js/sjr-data.js';
     var s = document.createElement('script');
     s.src = src; s.async = true;
     s.onload = function () { sjrState = 'done'; refreshJournalLines(); };
