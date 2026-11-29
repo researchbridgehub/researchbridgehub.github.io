@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
   // Public address of the live site (used for canonical links and the sitemap). Change it if you add your own domain.
   siteUrl: "https://researchbridgehub.github.io",
 
-  contactEmail: "researchbridge@gmail.com",
+  contactEmail: "rsearchbridge@gmail.com",
 
   // Form delivery. Leave empty to use the email fallback.
   // To send inquiries straight to your inbox, create a free form on https://formspree.io
