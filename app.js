@@ -225,6 +225,16 @@
     return 'https://api.openalex.org/works?' + p.toString();
   }
 
+  // When the visitor's network runs out of free OpenAlex searches (429), retry once through the site's Cloudflare Worker.
+  function oaFetch(url, opts) {
+    return fetch(url, opts).then(function (res) {
+      if (res.status !== 429 || OA.proxyUrl || url.indexOf('https://api.openalex.org/works?') !== 0) return res;
+      var qs = url.split('?')[1];
+      if (OA.fallbackUrl) return fetch(OA.fallbackUrl + (OA.fallbackUrl.indexOf('?') >= 0 ? '&' : '?') + 'path=works&' + qs, opts);
+      return res;
+    });
+  }
+
   var reqId = 0;
   function runSearch() {
     var hasFilter = S.from || S.to || S.field || S.type || S.oa;
@@ -238,7 +248,7 @@
     var timer = setTimeout(function () { timedOut = true; if (controller) controller.abort(); }, 20000);
     resultsEl.innerHTML = '<div class="loading" aria-label="Loading results"><p class="muted">Searching OpenAlex…</p><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>';
 
-    fetch(apiUrl(buildParams()), { signal: controller ? controller.signal : undefined, headers: { Accept: 'application/json' } })
+    oaFetch(apiUrl(buildParams()), { signal: controller ? controller.signal : undefined, headers: { Accept: 'application/json' } })
       .then(function (res) {
         if (!res.ok) {
           return res.json().catch(function () { return {}; }).then(function (body) {

@@ -31,6 +31,7 @@ window.SITE_CONFIG = {
     // If you deploy on Netlify and add an OPENALEX_API_KEY, set this to "/api/openalex"
     // so the key stays on the server. See README.md.
     proxyUrl: "",
+    fallbackUrl: "https://rb-openalex.rsearchbridge.workers.dev",
     // Offer a saved example result list when OpenAlex can't be reached (useful in previews).
     showSampleOnError: true
   },
