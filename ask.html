@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ask a Question · ResearchBridge</title>
+<meta name="description" content="Ask the ResearchBridge community a research question, publicly or privately to the team.">
+<link rel="canonical" href="https://researchbridgehub.github.io/ask">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ResearchBridge">
+<meta property="og:title" content="Ask a Question · ResearchBridge">
+<meta property="og:description" content="Search scholarly literature across all disciplines, find open-access copies, cite papers, and draft your research article.">
+<meta property="og:url" content="https://researchbridgehub.github.io/ask">
+<meta name="google-site-verification" content="TivdrVJZJeFwFT2JUYsHQV0OqkrxVMxODVdet5Q6qKM">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="styles.css?v=202611300410">
+</head>
+<body>
+<!-- BODY-START -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#home" aria-label="Home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22c4-8 9-12 13-12s9 4 13 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M8 22v-6M16 22V10M24 22v-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M2 25h28" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span data-site-name>ResearchBridge</span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="sr-only">Menu</span>
+    </button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#papers" data-route="papers">Find Papers <span class="count" data-rl-count hidden>0</span></a>
+      <a href="#write" data-route="write">Write Your Article</a>
+      <a href="#support" data-route="support">Research Support</a>
+      <a href="#about" data-route="about">About</a>
+      <a href="#privacy" data-route="privacy">Privacy</a>
+      <a href="#community" data-route="community" data-cm-nav>Community</a>
+      <span class="cm-account" id="cm-account">
+        <a href="#login" data-route="login">Login</a>
+        <a href="#register" data-route="register" class="cm-register">Register</a>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HOME ============ -->
+<section class="page" id="page-home">
+  <div class="wrap hero">
+    <h1>Find research. Write your article. Connect with researchers.</h1>
+    <p class="lead">Search published papers in every discipline, draft your own article with a guided template, or ask our team for help with a manuscript.</p>
+    <form class="searchbar" id="home-search" role="search">
+      <label class="sr-only" for="home-q">Search published research</label>
+      <input id="home-q" type="search" placeholder="Topic, title, author or DOI" autocomplete="off">
+      <button class="btn btn-primary" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Search
+      </button>
+    </form>
+    <p class="hint">Try: <button type="button" class="linkish" data-example="perovskite solar cells">perovskite solar cells</button>, <button type="button" class="linkish" data-example="climate migration">climate migration</button>, <button type="button" class="linkish" data-example="10.1038/nature14539">10.1038/nature14539</button></p>
+  </div>
+
+  <div class="wrap">
+    <div class="actions-grid">
+      <a class="action-card" href="#papers">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h2>Find Papers</h2>
+        <p>Search scholarly publications worldwide, filter by year, field and type, and download open-access papers when they're available.</p>
+        <span class="more">Search papers →</span>
+      </a>
+      <a class="action-card" href="#write">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h4L19.5 8.5a2.1 2.1 0 0 0-3-3L6 16v3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 7.5l2 2" stroke="currentColor" stroke-width="1.8"/></svg></span>
+        <h2>Write Your Article</h2>
+        <p>Start from an original research or review article template with section prompts, save your draft in this browser, and download it as Markdown.</p>
+        <span class="more">Open the workspace →</span>
+      </a>
+      <a class="action-card" href="#support">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 14.2c2.4-.3 4.1 1.3 4.6 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h2>Get Research Support</h2>
+        <p>Ask our team for help with your topic, literature search, outline, editing, figures, or reviewer responses, or propose a collaboration.</p>
+        <span class="more">See how we help →</span>
+      </a>
+    </div>
+    <p class="source-note">Paper search uses <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>, a free and open index of scholarly works across all disciplines.</p>
+  </div>
+</section>
+
+<!-- ============ FIND PAPERS ============ -->
+<section class="page" id="page-papers" hidden>
+  <div class="wrap page-head">
+    <h1>Find Papers</h1>
+    <p class="lead">Search published research across all disciplines. Save papers to your reading list and export it for your reference manager.</p>
+  </div>
+  <div class="wrap papers-layout">
+    <div class="papers-main">
+      <form class="search-panel" id="paper-search" role="search">
+        <div class="searchbar">
+          <label class="sr-only" for="ps-q">Search terms</label>
+          <input id="ps-q" type="search" placeholder="Topic, title, author or DOI" autocomplete="off">
+          <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+        <div class="external" id="external" hidden>
+          <span class="small muted">Search the same words on:</span>
+          <a data-ext="https://scholar.google.com/scholar?q=" target="_blank" rel="noopener">Google Scholar</a>
+          <a data-ext="https://www.google.com/search?q=" target="_blank" rel="noopener">Google</a>
+          <a data-ext="https://www.semanticscholar.org/search?q=" target="_blank" rel="noopener">Semantic Scholar</a>
+          <a data-ext="https://pubmed.ncbi.nlm.nih.gov/?term=" target="_blank" rel="noopener">PubMed</a>
+          <a data-ext="https://search.crossref.org/search/works?from_ui=yes&amp;q=" target="_blank" rel="noopener">Crossref</a>
+          <a data-ext="https://core.ac.uk/search?q=" target="_blank" rel="noopener">CORE</a>
+          <a data-ext="https://www.base-search.net/Search/Results?lookfor=" target="_blank" rel="noopener">BASE</a>
+          <a id="ext-wos" href="https://www.webofscience.com/wos/woscc/basic-search" target="_blank" rel="noopener">Web of Science</a>
+          <span class="small status" id="ext-status" role="status"></span>
+        </div>
+        <div class="filters">
+          <div class="field">
+            <label for="ps-mode">Search in</label>
+            <select id="ps-mode">
+              <option value="all">All fields</option>
+              <option value="title">Title</option>
+              <option value="author">Author</option>
+              <option value="doi">DOI</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ps-from">Year from</label>
+            <input id="ps-from" type="number" inputmode="numeric" min="1800" max="2100" placeholder="Any">
+          </div>
+          <div class="field">
+            <label for="ps-to">Year to</label>
+            <input id="ps-to" type="number" inputmode="numeric" min="1800" max="2100" placeholder="Any">
+          </div>
+          <div class="field field-wide">
+            <label for="ps-field">Research field</label>
+            <select id="ps-field"><option value="">All fields</option></select>
+          </div>
+          <div class="field">
+            <label for="ps-type">Publication type</label>
+            <select id="ps-type">
+              <option value="">Any type</option>
+              <option value="article">Journal article</option>
+              <option value="review">Review</option>
+              <option value="preprint">Preprint</option>
+              <option value="book-chapter">Book chapter</option>
+              <option value="book">Book</option>
+              <option value="dissertation">Thesis or dissertation</option>
+              <option value="dataset">Dataset</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ps-sort">Sort by</label>
+            <select id="ps-sort">
+              <option value="relevance">Best match</option>
+              <option value="newest">Newest first</option>
+              <option value="cited">Most cited</option>
+            </select>
+          </div>
+          <label class="check" for="ps-oa"><input id="ps-oa" type="checkbox"> Open access only</label>
+          <button class="btn btn-quiet" type="button" id="ps-reset">Reset filters</button>
+        </div>
+        <div class="quick-years" role="group" aria-label="Publication date">
+          <span class="small muted">Published:</span>
+          <button class="chip" type="button" data-years="0" aria-pressed="true">Any time</button>
+          <button class="chip" type="button" data-years="2" aria-pressed="false">Last 2 years</button>
+          <button class="chip" type="button" data-years="5" aria-pressed="false">Last 5 years</button>
+        </div>
+      </form>
+
+      <div id="results" aria-live="polite">
+        <div class="empty-state">
+          <h2>Start with a search</h2>
+          <p>Try a topic like <em>graphene oxide</em>, a paper title, an author's name, or a DOI such as <em>10.1038/nature14539</em>.</p>
+        </div>
+      </div>
+      <p class="source-note">Results come from OpenAlex. DOIs are checked against Crossref, the main DOI registration agency for journals. A DOI not found in Crossref may be registered with another agency, such as DataCite. Coverage is broad but not complete, and some records have missing authors, years, or links. Always check important details at the publisher.</p>
+      <section class="team-box help-panel" id="team-box" aria-labelledby="team-box-h">
+        <h2 id="team-box-h">Need help? Email our team</h2>
+        <p class="small">Can&rsquo;t find a paper, or have a question about your search? Send us a message and we&rsquo;ll reply by email. <strong>We aim to reply within 24 hours.</strong> For a specific paper you can also use &ldquo;Request help accessing this paper&rdquo; under each result.</p>
+        <form id="team-form" novalidate>
+          <div class="grid-2">
+            <div class="field"><label for="tm-name">Your name</label><input id="tm-name" name="name" type="text" autocomplete="name"></div>
+            <div class="field"><label for="tm-email">Your email</label><input id="tm-email" name="email" type="email" required autocomplete="email"></div>
+          </div>
+          <div class="field"><label for="tm-msg">Message</label><textarea id="tm-msg" name="message" rows="3" required placeholder="e.g. I am looking for papers on photocatalytic hydrogen production"></textarea></div>
+          <div class="row"><button class="btn btn-primary btn-sm" type="submit">Send message</button></div>
+          <p class="small status" id="tm-status" role="status"></p>
+          <p class="small muted">We use these details only to reply to you. See <a href="#privacy">Privacy</a>.</p>
+        </form>
+      </section>
+    </div>
+
+    <aside class="reading-list" id="reading-list" aria-labelledby="rl-title">
+      <div class="rl-head">
+        <h2 id="rl-title">Reading list <span class="count" data-rl-count>0</span></h2>
+        <p class="small muted">Saved in this browser only.</p>
+      </div>
+      <ol id="rl-items" class="rl-items"></ol>
+      <p id="rl-empty" class="small muted">Use “Save” on any result to add it here.</p>
+      <div class="rl-actions" id="rl-actions" hidden>
+        <button class="btn btn-secondary btn-sm" type="button" id="rl-csv">Export CSV</button>
+        <button class="btn btn-secondary btn-sm" type="button" id="rl-ris">EndNote / Mendeley (.ris)</button>
+        <button class="btn btn-secondary btn-sm" type="button" id="rl-bib">Export BibTeX</button>
+        <button class="btn btn-quiet btn-sm" type="button" id="rl-copy">Copy BibTeX</button>
+        <button class="btn btn-quiet btn-sm danger-text" type="button" id="rl-clear">Clear list</button>
+      </div>
+      <div class="confirm" id="rl-confirm" hidden>
+        <p>Remove all papers from your reading list?</p>
+        <div class="row"><button class="btn btn-danger btn-sm" type="button" id="rl-clear-yes">Yes, clear list</button><button class="btn btn-quiet btn-sm" type="button" id="rl-clear-no">Cancel</button></div>
+      </div>
+      <p class="small status" id="rl-status" role="status"></p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ WRITE ============ -->
+<section class="page" id="page-write" hidden>
+  <div class="wrap page-head">
+    <h1>Write Your Article</h1>
+    <p class="lead">Pick a template, then write section by section. Headings are editable, and each section has a short prompt to get you started.</p>
+    <p class="notice"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> <strong>Your work stays private.</strong> Everything you write here is saved only in this browser on your device. It is never uploaded, and the ResearchBridge team cannot see it. The only exception is if you tick &ldquo;Send a copy&rdquo; below; then that one copy is sent to our team and nobody else. Download a copy to keep it safe or move it to another device.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="template-pick" role="radiogroup" aria-label="Article template">
+      <button type="button" class="tpl" role="radio" data-template="original" aria-checked="true">
+        <strong>Original research article</strong>
+        <span>Introduction, Methods, Results, Discussion</span>
+      </button>
+      <button type="button" class="tpl" role="radio" data-template="review" aria-checked="false">
+        <strong>Review article</strong>
+        <span>Scope, literature search, synthesis, research gaps, conclusions</span>
+      </button>
+    </div>
+    <div class="confirm" id="tpl-confirm" hidden>
+      <p>Switching templates replaces your current sections. Your title, authors, abstract, keywords and references stay. Continue?</p>
+      <div class="row"><button class="btn btn-primary btn-sm" type="button" id="tpl-yes">Switch template</button><button class="btn btn-quiet btn-sm" type="button" id="tpl-no">Keep current sections</button></div>
+    </div>
+  </div>
+
+  <div class="wrap write-layout">
+    <div class="editor" id="editor">
+      <div class="toolbar">
+        <span class="save-status" id="save-status" role="status">Not saved yet</span>
+        <div class="row">
+          <button class="btn btn-primary btn-sm" type="button" id="w-save">Save draft</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="w-docx">Download Word</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="w-pdf">Save as PDF</button>
+          <button class="btn btn-quiet btn-sm" type="button" id="w-md">Download Markdown</button>
+          <button class="btn btn-quiet btn-sm" type="button" id="w-copy">Copy Markdown</button>
+          <button class="btn btn-quiet btn-sm danger-text" type="button" id="w-clear">Clear draft</button>
+        </div>
+      </div>
+      <p class="small muted fmt-note">Word and PDF use a standard manuscript format: A4, Times New Roman 12 pt, 1.5 line spacing, justified text, 2.54 cm (1 inch) margins, numbered section headings, page numbers, and hanging-indent references.</p>
+      <div class="copy-consent" id="copy-consent">
+        <label class="check"><input type="checkbox" id="w-sendcopy"> <span>Send a copy of my draft to the ResearchBridge team when I download it (optional)</span></label>
+        <div class="copy-fields" id="copy-fields" hidden>
+          <input id="w-copy-name" type="text" placeholder="Your name (optional)" autocomplete="name">
+          <input id="w-copy-email" type="email" placeholder="Your email, if you'd like a reply (optional)" autocomplete="email">
+        </div>
+        <p class="small copy-status" id="copy-status" role="status"></p>
+        <p class="small muted">Nothing is sent unless you tick this box. The copy goes only to the ResearchBridge team and is not published.</p>
+      </div>
+
+      <div class="confirm" id="clear-confirm" hidden>
+        <p><strong>Clear this draft?</strong> This deletes the draft from this browser and can't be undone. Download a copy first if you want to keep it.</p>
+        <div class="row"><button class="btn btn-danger btn-sm" type="button" id="clear-yes">Yes, clear draft</button><button class="btn btn-quiet btn-sm" type="button" id="clear-no">Cancel</button></div>
+      </div>
+
+      <div class="front">
+        <div class="field">
+          <label for="w-title">Title</label>
+          <input id="w-title" type="text" placeholder="A clear, specific title that names your main finding or topic">
+        </div>
+        <div class="field">
+          <label for="w-authors">Authors and affiliations</label>
+          <input id="w-authors" type="text" placeholder="e.g. A. Khan (University of X), B. Ali (Institute Y)">
+        </div>
+        <div class="field">
+          <label for="w-abstract">Abstract <span class="wc" data-wc-for="w-abstract"></span></label>
+          <p class="prompt">In 150 to 250 words: the problem, what you did, the main result, and why it matters. Write this last.</p>
+          <textarea id="w-abstract" rows="4"></textarea>
+        </div>
+        <div class="field">
+          <label for="w-keywords">Keywords</label>
+          <input id="w-keywords" type="text" placeholder="4 to 6 keywords, separated by commas">
+        </div>
+      </div>
+
+      <div id="sections"></div>
+      <button class="btn btn-secondary btn-sm" type="button" id="w-add">+ Add a section</button>
+
+      <div class="field refs">
+        <label for="w-refs">References</label>
+        <p class="prompt">Paste your reference list here, or keep it in a reference manager such as Zotero. Papers from your reading list can be exported as BibTeX.</p>
+        <textarea id="w-refs" rows="5"></textarea>
+      </div>
+    </div>
+
+    <aside class="checklist" aria-labelledby="cl-title">
+      <h2 id="cl-title">Before you submit</h2>
+      <p class="small muted"><span id="cl-progress">0 of 0 done</span>. Saved in this browser.</p>
+      <div id="checklist"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ SUPPORT ============ -->
+<section class="page" id="page-support" hidden>
+  <div class="wrap page-head">
+    <h1>Research Support and Collaboration</h1>
+    <p class="lead">Get practical help at any stage of a manuscript, or propose working together on new research or a co-authored review.</p>
+  </div>
+
+  <div class="wrap">
+    <h2 class="section-title">How we can help</h2>
+    <div class="services">
+      <div class="service"><h3>Topic refinement</h3><p>Narrow a broad interest into a focused, answerable research question.</p></div>
+      <div class="service"><h3>Literature searching</h3><p>Plan search terms and databases, and find the key papers in your area.</p></div>
+      <div class="service"><h3>Manuscript outlining</h3><p>Build a section-by-section outline that matches your target journal.</p></div>
+      <div class="service"><h3>Scientific editing</h3><p>Improve clarity, structure, and flow while keeping your voice and meaning.</p></div>
+      <div class="service"><h3>Figures and tables</h3><p>Present data clearly, with readable labels, consistent styles, and captions that stand alone.</p></div>
+      <div class="service"><h3>Responses to peer reviewers</h3><p>Plan revisions and write a clear, point-by-point response letter.</p></div>
+    </div>
+
+    <div class="paths">
+      <div class="path">
+        <h2>Manuscript support</h2>
+        <p>For help with a paper, thesis chapter, or proposal you are already working on. Tell us the stage you're at and what you need.</p>
+        <button class="btn btn-primary" type="button" data-help="editing">Ask for support</button>
+      </div>
+      <div class="path path-collab">
+        <h2>Propose a Collaboration</h2>
+        <p>For new original research or a co-authored review article. Share your research question, what you bring, and what you're looking for in a partner.</p>
+        <div class="row">
+          <button class="btn btn-secondary" type="button" data-help="collab-original">Original research</button>
+          <button class="btn btn-secondary" type="button" data-help="collab-review">Co-authored review</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="expertise">
+      <h2 class="section-title">Example areas of expertise</h2>
+      <ul class="chips" id="expertise"></ul>
+      <p class="small muted">Paper search on this site covers every discipline. These are the areas where our team has direct research experience.</p>
+    </div>
+
+    <div class="inquiry" id="inquiry">
+      <div class="inquiry-intro">
+        <h2>Send an inquiry</h2>
+        <p>We'll reply by email. Please don't include confidential data. Manuscript files can be shared later by email once we've been in touch.</p>
+        <p class="small muted" id="delivery-note"></p>
+      </div>
+      <form id="inquiry-form" novalidate>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <span class="err" data-err-for="f-name"></span>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+            <span class="err" data-err-for="f-email"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-field">Research field</label>
+          <input id="f-field" name="field" type="text" placeholder="e.g. Materials science, Public health, Economics" required>
+          <span class="err" data-err-for="f-field"></span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-help">Type of help</label>
+            <select id="f-help" name="help" required>
+              <option value="">Choose one</option>
+              <optgroup label="Manuscript support">
+                <option value="topic">Topic refinement</option>
+                <option value="literature">Literature searching</option>
+                <option value="outline">Manuscript outlining</option>
+                <option value="editing">Scientific editing</option>
+                <option value="figures">Figures and tables</option>
+                <option value="reviewers">Responding to peer reviewers</option>
+              </optgroup>
+              <optgroup label="Propose a collaboration">
+                <option value="collab-original">Collaboration: original research</option>
+                <option value="collab-review">Collaboration: co-authored review article</option>
+              </optgroup>
+              <option value="other">Something else</option>
+            </select>
+            <span class="err" data-err-for="f-help"></span>
+          </div>
+          <div class="field">
+            <label for="f-stage">Manuscript stage</label>
+            <select id="f-stage" name="stage" required>
+              <option value="">Choose one</option>
+              <option>Idea or topic only</option>
+              <option>Reading the literature</option>
+              <option>Collecting or analysing data</option>
+              <option>Writing a first draft</option>
+              <option>Draft complete</option>
+              <option>Submitted or under review</option>
+              <option>Revisions requested</option>
+              <option>Not applicable</option>
+            </select>
+            <span class="err" data-err-for="f-stage"></span>
+          </div>
+        </div>
+        <div class="field field-date">
+          <label for="f-deadline">Deadline <span class="muted">(optional)</span></label>
+          <input id="f-deadline" name="deadline" type="date">
+        </div>
+        <div class="field">
+          <label for="f-message">Message</label>
+          <p class="prompt" id="f-message-hint">Briefly describe your project and what you need help with.</p>
+          <textarea id="f-message" name="message" rows="6" required aria-describedby="f-message-hint"></textarea>
+          <span class="err" data-err-for="f-message"></span>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn-primary" type="submit" id="f-submit">Send inquiry</button>
+        <div id="form-result" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="page" id="page-about" hidden>
+  <div class="wrap page-head">
+    <h1>About <span data-site-name>ResearchBridge</span></h1>
+    <p class="lead" id="about-text"></p>
+  </div>
+  <div class="wrap">
+    <h2 class="section-title">People</h2>
+    <div class="team" id="team"></div>
+    <h2 class="section-title" id="pubs-title" hidden>Our publications</h2>
+    <ol class="pubs" id="pubs" hidden></ol>
+    <div class="about-cta">
+      <a class="btn btn-primary" href="#contact">Contact us</a>
+      <a class="btn btn-secondary" href="#collaborate">Propose a Collaboration</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIVACY ============ -->
+<section class="page" id="page-privacy" hidden>
+  <div class="wrap page-head">
+    <h1>Privacy</h1>
+    <p class="lead">ResearchBridge collects as little as possible. This page explains what each part of the site does with your information.</p>
+  </div>
+  <div class="wrap prose">
+    <h2>Searching for papers</h2>
+    <p>Your search words go directly from your browser to <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a> and <a href="https://www.crossref.org" target="_blank" rel="noopener">Crossref</a>, the free scholarly databases that power the search. ResearchBridge does not record what you search for. Your reading list is saved only in your own browser.</p>
+    <h2>Writing your article</h2>
+    <p>Drafts are saved only in your browser on your device. They are never uploaded, and the ResearchBridge team cannot see them. If you tick &ldquo;Send a copy of my draft&rdquo;, that one copy, with the name and email you choose to add, is sent to our team so we can read it and reply. Nothing is sent unless you tick the box.</p>
+    <h2>Requesting help accessing a paper</h2>
+    <p>When you use &ldquo;Request help accessing this paper&rdquo;, the form collects:</p>
+    <ul>
+      <li>the paper&rsquo;s title and its DOI or publisher link, so we know which paper you need;</li>
+      <li>your email address, so we can reply to you;</li>
+      <li>your name and a message, only if you choose to add them.</li>
+    </ul>
+    <p>We use these details only to look for an openly available copy or suggest another way to access the paper, and to reply to you. Requests are sent through Formspree, a form service, to our team inbox, which only the ResearchBridge team can open. We do not sell or share your details, and we do not add you to any mailing list.</p>
+    <h2>Emailing our team</h2>
+    <p>The &ldquo;Email our team&rdquo; box on the Find Papers page collects your email address and message (and your name, if you add it). It is sent the same way, through Formspree to our team inbox, and used only to reply to you.</p>
+    <h2 id="privacy-community">Research Community accounts</h2>
+    <p>If you register for the Research Community, we store the details you give in the registration form (name, optional photo, affiliation, country, designation, education level, department, research interests, optional Google Scholar and ORCID links, email address and cell number) in our community database, hosted by Supabase. We use them to check your registration, run your account and show your profile to other approved members.</p>
+    <ul>
+      <li>Your <strong>email address and cell number are never shown to other members</strong>. Only you and the ResearchBridge administrator can see them.</li>
+      <li>In <em>My Profile</em> you choose which other details approved members can see.</li>
+      <li>Your password is handled by Supabase&rsquo;s sign-in service. Nobody at ResearchBridge can see it.</li>
+      <li>Posts, replies and files you share in the forum are visible to approved members. Private questions are visible only to you and the administrator. Private messages are visible only to the people in that conversation; the administrator can read messages only if they are reported.</li>
+      <li>We send you emails about your account (verification, approval decisions and answers to private questions) and occasional community announcements.</li>
+      <li>To close your account and delete your data, email us at the address below.</li>
+    </ul>
+    <h2 id="guidelines">Community guidelines</h2>
+    <ul>
+      <li>Be respectful and professional. Criticise ideas, not people. No harassment, hate speech or discrimination.</li>
+      <li>Share only research papers, figures, data and documents you have the right to share. Do not upload paywalled publisher PDFs or other copyrighted material without permission.</li>
+      <li>Do not post confidential, unpublished or personal data belonging to others.</li>
+      <li>Keep discussions academic. No advertising, spam, paid-writing offers or requests to complete assignments or theses for others.</li>
+      <li>Give credit: cite sources and acknowledge other people&rsquo;s ideas and help.</li>
+      <li>Use the Report button for content that breaks these rules. The administrator may hide content and suspend or ban accounts that break them.</li>
+    </ul>
+    <h2>Your choices</h2>
+    <p>To have a request, message or draft copy you sent deleted, email <a data-contact-link href="mailto:rsearchbridge@gmail.com">rsearchbridge@gmail.com</a>. Details you typed into forms are also remembered in your own browser for next time; clearing your browser data removes them.</p>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY ============ -->
+<section class="page cm-page" id="page-community" hidden>
+  <div class="wrap page-head cm-head">
+    <h1>Research Community</h1>
+    <p class="lead">Ask questions, share ideas and discuss research with approved researchers worldwide.</p>
+  </div>
+  <div class="wrap cm-root" data-cm-root="community"><p class="muted">Loading…</p></div>
+</section>
+
+<!-- ============ ASK ============ -->
+<section class="page cm-page" id="page-ask" hidden>
+  <div class="wrap page-head cm-head">
+    <h1>Ask a Research Question</h1>
+    <p class="lead">Ask the community in public, or send a private question to the ResearchBridge team.</p>
+  </div>
+  <div class="wrap cm-root" data-cm-root="ask"><p class="muted">Loading…</p></div>
+</section>
+
+<!-- ============ RESEARCHERS ============ -->
+<section class="page cm-page" id="page-researchers" hidden>
+  <div class="wrap page-head cm-head">
+    <h1>Find Researchers</h1>
+    <p class="lead">Find approved members by name, research field, affiliation or country.</p>
+  </div>
+  <div class="wrap cm-root" data-cm-root="researchers"><p class="muted">Loading…</p></div>
+</section>
+
+<!-- ============ MESSAGES ============ -->
+<section class="page cm-page" id="page-messages" hidden>
+  <div class="wrap page-head cm-head">
+    <h1>Messages</h1>
+    <p class="lead">Private messages, group discussions and collaboration requests.</p>
+  </div>
+  <div class="wrap cm-root" data-cm-root="messages"><p class="muted">Loading…</p></div>
+</section>
+
+<!-- ============ REGISTER ============ -->
+<section class="page cm-page" id="page-register" hidden>
+  <div class="wrap page-head cm-head">
+    <h1>Join the Research Community</h1>
+    <p class="lead">Create your account. Every registration is checked by the ResearchBridge team before community access is given.</p>
+  </div>
+  <div class="wrap cm-root" data-cm-root="register"><p class="muted">Loading…</p></div>
+</section>
+
+<!-- ============ LOGIN ============ -->
+<section class="page cm-page" id="page-login" hidden>
+  <div class="wrap page-head cm-head">
+    <h1>Log in</h1>
+    <p class="lead">Log in to the ResearchBridge Research Community.</p>
+  </div>
+  <div class="wrap cm-root" data-cm-root="login"><p class="muted">Loading…</p></div>
+</section>
+
+<!-- ============ PROFILE ============ -->
+<section class="page cm-page" id="page-profile" hidden>
+  <div class="wrap page-head cm-head">
+    <h1>My Profile</h1>
+    <p class="lead">Your academic profile and what other members can see.</p>
+  </div>
+  <div class="wrap cm-root" data-cm-root="profile"><p class="muted">Loading…</p></div>
+</section>
+
+<!-- ============ ADMIN ============ -->
+<section class="page cm-page" id="page-admin" hidden>
+  <div class="wrap page-head cm-head">
+    <h1>Admin Dashboard</h1>
+    <p class="lead">Approve members, manage the community and answer private questions.</p>
+  </div>
+  <div class="wrap cm-root" data-cm-root="admin"><p class="muted">Loading…</p></div>
+</section>
+
+</main>
+
+<!-- Netlify Forms: detected at deploy; drafts are posted here only when the writer ticks "Send a copy". -->
+<form name="paper-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="name"><input name="affiliation"><input name="email"><input name="note">
+  <input name="title"><input name="doi"><input name="journal"><input name="year"><input name="link">
+</form>
+<form name="draft-copy" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="name"><input name="email"><input name="title"><input name="authors">
+  <input name="keywords"><input name="template"><textarea name="draft"></textarea><input name="format">
+</form>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand brand-foot"><span data-site-name>ResearchBridge</span></p>
+      <p class="small muted" id="footer-tagline"></p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="foot-links">
+        <li><a href="#papers">Find Papers</a></li>
+        <li><a href="#write">Write Your Article</a></li>
+        <li><a href="#support">Research Support</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+      </ul>
+    </nav>
+    <ul class="foot-links">
+      <li><a href="#contact">Contact Us</a></li>
+      <li><a href="#collaborate">Propose a Collaboration</a></li>
+    </ul>
+  </div>
+  <div class="wrap small muted foot-bottom">
+    <span>© <span id="year"></span> <span data-site-name>ResearchBridge</span></span>
+    <span>Privacy: ResearchBridge does not record your searches or store your drafts. Searches go directly to OpenAlex and Crossref.</span>
+    <span>Publication data from <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a> (CC0). Journal quartiles from <a href="https://www.scimagojr.com" target="_blank" rel="noopener">SCImago Journal &amp; Country Rank</a>.</span>
+  </div>
+</footer>
+<!-- BODY-END -->
+<script src="config.js?v=202611300410"></script>
+<script src="sample-data.js?v=202611300410"></script>
+<script src="app.js?v=202611300410"></script>
+<script src="community.js?v=202611300410" defer></script>
+</body>
+</html>

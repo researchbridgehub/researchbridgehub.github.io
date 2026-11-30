@@ -114,6 +114,14 @@ window.SITE_CONFIG = {
     }
   ],
 
+  // Research Community (Supabase). The publishable key is meant to be public; security comes from the
+  // database rules in supabase/schema.sql. Never put the service_role / secret key here.
+  community: {
+    enabled: true,
+    supabaseUrl: "https://qonqfugnfmjwjroqkbwc.supabase.co",
+    supabaseKey: "sb_publishable_2Y1ksP-JQS_9ZJEqYwbNDg_OEJrbzUV"
+  },
+
   // Your published papers. The section only appears when showPublications is true.
   // Research Support page (services, inquiry form, Propose a Collaboration). false hides it everywhere;
   // "Contact Us" then opens an email to contactEmail instead.

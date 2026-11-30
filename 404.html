@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
-<link rel="stylesheet" href="/styles.css?v=202611291927">
+<link rel="stylesheet" href="/styles.css?v=202611300410">
 </head>
 <body>
 <!-- BODY-START -->
@@ -38,6 +38,11 @@
       <a href="#support" data-route="support">Research Support</a>
       <a href="#about" data-route="about">About</a>
       <a href="#privacy" data-route="privacy">Privacy</a>
+      <a href="#community" data-route="community" data-cm-nav>Community</a>
+      <span class="cm-account" id="cm-account">
+        <a href="#login" data-route="login">Login</a>
+        <a href="#register" data-route="register" class="cm-register">Register</a>
+      </span>
     </nav>
   </div>
 </header>
@@ -461,9 +466,100 @@
     <p>We use these details only to look for an openly available copy or suggest another way to access the paper, and to reply to you. Requests are sent through Formspree, a form service, to our team inbox, which only the ResearchBridge team can open. We do not sell or share your details, and we do not add you to any mailing list.</p>
     <h2>Emailing our team</h2>
     <p>The &ldquo;Email our team&rdquo; box on the Find Papers page collects your email address and message (and your name, if you add it). It is sent the same way, through Formspree to our team inbox, and used only to reply to you.</p>
+    <h2 id="privacy-community">Research Community accounts</h2>
+    <p>If you register for the Research Community, we store the details you give in the registration form (name, optional photo, affiliation, country, designation, education level, department, research interests, optional Google Scholar and ORCID links, email address and cell number) in our community database, hosted by Supabase. We use them to check your registration, run your account and show your profile to other approved members.</p>
+    <ul>
+      <li>Your <strong>email address and cell number are never shown to other members</strong>. Only you and the ResearchBridge administrator can see them.</li>
+      <li>In <em>My Profile</em> you choose which other details approved members can see.</li>
+      <li>Your password is handled by Supabase&rsquo;s sign-in service. Nobody at ResearchBridge can see it.</li>
+      <li>Posts, replies and files you share in the forum are visible to approved members. Private questions are visible only to you and the administrator. Private messages are visible only to the people in that conversation; the administrator can read messages only if they are reported.</li>
+      <li>We send you emails about your account (verification, approval decisions and answers to private questions) and occasional community announcements.</li>
+      <li>To close your account and delete your data, email us at the address below.</li>
+    </ul>
+    <h2 id="guidelines">Community guidelines</h2>
+    <ul>
+      <li>Be respectful and professional. Criticise ideas, not people. No harassment, hate speech or discrimination.</li>
+      <li>Share only research papers, figures, data and documents you have the right to share. Do not upload paywalled publisher PDFs or other copyrighted material without permission.</li>
+      <li>Do not post confidential, unpublished or personal data belonging to others.</li>
+      <li>Keep discussions academic. No advertising, spam, paid-writing offers or requests to complete assignments or theses for others.</li>
+      <li>Give credit: cite sources and acknowledge other people&rsquo;s ideas and help.</li>
+      <li>Use the Report button for content that breaks these rules. The administrator may hide content and suspend or ban accounts that break them.</li>
+    </ul>
     <h2>Your choices</h2>
     <p>To have a request, message or draft copy you sent deleted, email <a data-contact-link href="mailto:rsearchbridge@gmail.com">rsearchbridge@gmail.com</a>. Details you typed into forms are also remembered in your own browser for next time; clearing your browser data removes them.</p>
   </div>
+</section>
+
+<!-- ============ COMMUNITY ============ -->
+<section class="page cm-page" id="page-community" hidden>
+  <div class="wrap page-head cm-head">
+    <h1>Research Community</h1>
+    <p class="lead">Ask questions, share ideas and discuss research with approved researchers worldwide.</p>
+  </div>
+  <div class="wrap cm-root" data-cm-root="community"><p class="muted">Loading…</p></div>
+</section>
+
+<!-- ============ ASK ============ -->
+<section class="page cm-page" id="page-ask" hidden>
+  <div class="wrap page-head cm-head">
+    <h1>Ask a Research Question</h1>
+    <p class="lead">Ask the community in public, or send a private question to the ResearchBridge team.</p>
+  </div>
+  <div class="wrap cm-root" data-cm-root="ask"><p class="muted">Loading…</p></div>
+</section>
+
+<!-- ============ RESEARCHERS ============ -->
+<section class="page cm-page" id="page-researchers" hidden>
+  <div class="wrap page-head cm-head">
+    <h1>Find Researchers</h1>
+    <p class="lead">Find approved members by name, research field, affiliation or country.</p>
+  </div>
+  <div class="wrap cm-root" data-cm-root="researchers"><p class="muted">Loading…</p></div>
+</section>
+
+<!-- ============ MESSAGES ============ -->
+<section class="page cm-page" id="page-messages" hidden>
+  <div class="wrap page-head cm-head">
+    <h1>Messages</h1>
+    <p class="lead">Private messages, group discussions and collaboration requests.</p>
+  </div>
+  <div class="wrap cm-root" data-cm-root="messages"><p class="muted">Loading…</p></div>
+</section>
+
+<!-- ============ REGISTER ============ -->
+<section class="page cm-page" id="page-register" hidden>
+  <div class="wrap page-head cm-head">
+    <h1>Join the Research Community</h1>
+    <p class="lead">Create your account. Every registration is checked by the ResearchBridge team before community access is given.</p>
+  </div>
+  <div class="wrap cm-root" data-cm-root="register"><p class="muted">Loading…</p></div>
+</section>
+
+<!-- ============ LOGIN ============ -->
+<section class="page cm-page" id="page-login" hidden>
+  <div class="wrap page-head cm-head">
+    <h1>Log in</h1>
+    <p class="lead">Log in to the ResearchBridge Research Community.</p>
+  </div>
+  <div class="wrap cm-root" data-cm-root="login"><p class="muted">Loading…</p></div>
+</section>
+
+<!-- ============ PROFILE ============ -->
+<section class="page cm-page" id="page-profile" hidden>
+  <div class="wrap page-head cm-head">
+    <h1>My Profile</h1>
+    <p class="lead">Your academic profile and what other members can see.</p>
+  </div>
+  <div class="wrap cm-root" data-cm-root="profile"><p class="muted">Loading…</p></div>
+</section>
+
+<!-- ============ ADMIN ============ -->
+<section class="page cm-page" id="page-admin" hidden>
+  <div class="wrap page-head cm-head">
+    <h1>Admin Dashboard</h1>
+    <p class="lead">Approve members, manage the community and answer private questions.</p>
+  </div>
+  <div class="wrap cm-root" data-cm-root="admin"><p class="muted">Loading…</p></div>
 </section>
 
 </main>
@@ -505,8 +601,9 @@
   </div>
 </footer>
 <!-- BODY-END -->
-<script src="/config.js?v=202611291927"></script>
-<script src="/sample-data.js?v=202611291927"></script>
-<script src="/app.js?v=202611291927"></script>
+<script src="/config.js?v=202611300410"></script>
+<script src="/sample-data.js?v=202611300410"></script>
+<script src="/app.js?v=202611300410"></script>
+<script src="/community.js?v=202611300410" defer></script>
 </body>
 </html>

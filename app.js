@@ -55,16 +55,25 @@
   $('#year').textContent = new Date().getFullYear();
 
   /* ================= routing ================= */
-  var PAGES = ['home', 'papers', 'write', 'support', 'about', 'privacy'];
+  var PAGES = ['home', 'papers', 'write', 'support', 'about', 'privacy', 'community', 'ask', 'researchers', 'messages', 'register', 'login', 'profile', 'admin'];
   var ALIAS = { contact: 'support', collaborate: 'support' };
-  var TITLES = { home: '', papers: 'Find Papers', write: 'Write Your Article', support: 'Research Support', about: 'About', privacy: 'Privacy' };
+  var TITLES = { home: '', papers: 'Find Papers', write: 'Write Your Article', support: 'Research Support', about: 'About', privacy: 'Privacy',
+    community: 'Research Community', ask: 'Ask a Question', researchers: 'Find Researchers', messages: 'Messages', register: 'Register', login: 'Log in', profile: 'My Profile', admin: 'Admin Dashboard' };
   var DESCS = {
     home: 'Search scholarly literature across all disciplines, find open-access copies, cite papers in APA, EndNote or Mendeley, and draft your research article.',
     papers: 'Search millions of scholarly papers by keyword, author or DOI. See open-access copies, publisher links, citations and SCImago journal quartiles.',
     write: 'Draft an original research or review article section by section and download it as a formatted Word or PDF manuscript.',
     support: 'Ask the ResearchBridge team about research collaboration, literature searches and scientific manuscript editing.',
     about: 'ResearchBridge was created by Shoaib Siddique under the guidance of Professor Dr. Bo-Tau Liu at YunTech, Taiwan.',
-    privacy: 'What ResearchBridge collects through its forms, why, and how your searches and drafts stay private.'
+    privacy: 'What ResearchBridge collects through its forms, why, and how your searches and drafts stay private.',
+    community: 'A research community where approved students, researchers and professors ask questions, share ideas and discuss research.',
+    ask: 'Ask a research question in the ResearchBridge community, publicly or privately to the ResearchBridge team.',
+    researchers: 'Find researchers in the ResearchBridge community by name, research field, affiliation or country.',
+    messages: 'Private messages and group discussions for ResearchBridge community members.',
+    register: 'Join the ResearchBridge Research Community. Registrations are reviewed by the ResearchBridge team.',
+    login: 'Log in to the ResearchBridge Research Community.',
+    profile: 'Your ResearchBridge researcher profile.',
+    admin: 'ResearchBridge community administration.'
   };
   // On the live site pages have real addresses (/papers, /about …); in a local file or preview they use #papers.
   var siteUrl = String(C.siteUrl || '').replace(/\/$/, '');
@@ -94,10 +103,14 @@
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
       var href = a.getAttribute('href');
-      var t = href.charAt(0) === '#' ? href.slice(1) : (href.charAt(0) === '/' ? href.replace(/^\/+|\/+$/g, '') || 'home' : null);
-      if (t === null || PAGES.indexOf(t) < 0) return;
+      var t = href.charAt(0) === '#' ? href.slice(1) : (href.charAt(0) === '/' ? href.replace(/^\/+/, '') || 'home' : null);
+      if (t === null) return;
+      var qs = t.indexOf('?') >= 0 ? t.slice(t.indexOf('?')) : '';
+      t = t.replace(/\?.*$/, '').replace(/\/+$/, '') || 'home';
+      if (PAGES.indexOf(t) < 0) return;
       e.preventDefault();
-      history.pushState(null, '', t === 'home' ? '/' : '/' + t);
+      var dest = (t === 'home' ? '/' : '/' + t) + qs;
+      if (dest !== location.pathname + location.search) history.pushState(null, '', dest);
       route();
     });
     window.addEventListener('popstate', route);
@@ -118,7 +131,7 @@
   }
 
   function route() {
-    var h = (location.hash || '').replace(/^#/, '');
+    var h = (location.hash || '').replace(/^#/, '').replace(/\?.*$/, '');
     if (PATHS && (!h || PAGES.indexOf(h) < 0 && !ALIAS[h])) h = pageFromPath() || h;
     h = h || 'home';
     var page = ALIAS[h] || (PAGES.indexOf(h) >= 0 ? h : 'home');
@@ -129,10 +142,12 @@
     closeMenu();
     document.title = TITLES[page] ? TITLES[page] + ' · ' + siteName : siteName + ' · Find research, cite papers and write your article';
     setMeta(page);
+    try { document.dispatchEvent(new CustomEvent('rb:route', { detail: { page: page } })); } catch (err) { /* old browsers */ }
     if (h === 'collaborate') { setHelpType('collab-original'); scrollToEl($('#inquiry')); }
     else if (h === 'contact') { scrollToEl($('#inquiry')); }
     else window.scrollTo(0, 0);
   }
+  window.RB_ROUTE = route; window.RB_PATHS = PATHS;
   function scrollToEl(el) { setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 30); }
   window.addEventListener('hashchange', route);
   // Clicking a link to the hash we're already on doesn't fire hashchange, so handle it here.
